@@ -9,7 +9,8 @@ S=[
 ]
 import re
 raw={o['key']:o for o in json.load(open('shops_raw.json'))}
-for s in S: s['m']=raw[s['k']]['maps']; s['img']='img/%s.jpg'%s['k']
+import urllib.parse as up
+for s in S: s['m']=raw[s['k']]['maps'] or 'https://www.google.com/maps/search/?api=1&query='+up.quote(s['jp']+' 新宿'); s['img']='img/%s.jpg'%s['k']
 E=html.escape
 HEAD='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>%s</title><link rel="icon" href="favicon.png"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet"><style>
 :root{--bg:#F1EFEA;--ink:#121212;--red:#1B8A3F;--mu:#5D5A54}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,"Noto Sans JP",sans-serif}
@@ -41,9 +42,9 @@ b4='<div class="scale"><span style="left:0">¥0</span><span style="left:45.4%">�
 c5='.sw{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px 12px}.sc{flex:0 0 82%;scroll-snap-align:start;background:#fff;border-top:6px solid var(--red)}.sc img{aspect-ratio:4/3}.sc .in{padding:12px}.sc h3{font-size:26px;line-height:1}.sc p{margin:6px 0}.no{font-size:14px;color:var(--red);font-weight:900}.dots{font:800 12px Archivo;letter-spacing:.1em;color:var(--mu)}'
 b5='<p class="dots">SWIPE → 6 PLACES</p><div class="sw">'+''.join('<div class="sc"><img src="%s" alt=""><div class="in"><span class="no">%d / 6 · <span class="genre">%s</span></span><h3>%s</h3><p class="jp">%s</p><p>%s</p>%s<a class="mp" href="%s">Google Maps</a></div></div>'%(s['img'],i+1,E(s['g']),E(s['n']),E(s['jp']),E(s['d']),meta(s),E(s['m'])) for i,s in enumerate(S))+'</div>'
 P=[('d1','1 Poster list','One long list with big numbers, closest to the EAT MAP city pages.',c1,b1),('d2','2 Menu rows','Compact rows with small photos. Fits the most on one screen.',c2,b2),('d3','3 Photo tiles','2 x 3 photo grid. Tap a tile to open its details.',c3,b3),('d4','4 Price ladder','Sorted by price with a bar for each, so the budget reads at a glance.',c4,b4),('d5','5 Swipe cards','Swipe sideways, one big card per place. Best on a phone.',c5,b5)]
-for f,t,_,c,b in P: open(f+'.html','w').write(pg('Shinjuku lunch · '+t,c,b))
-# board
-cs=''.join('<a class="t" href="%s.html"><b class="no">%s</b><div class="fr"><iframe src="%s.html" tabindex="-1" loading="lazy" title="%s"></iframe></div><h3>%s</h3><p>%s</p></a>'%(f,f[1],f,E(t),E(t[2:]),E(d)) for f,t,d,_,_ in P)
-bc='.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:8px}.t{text-decoration:none;display:block;position:relative}.no{position:absolute;z-index:2;top:0;left:0;background:var(--red);color:#fff;font-size:34px;line-height:1;padding:6px 14px}.fr{width:100%;height:380px;overflow:hidden;border:4px solid var(--ink);background:var(--bg)}iframe{width:161%;height:1000px;border:0;transform:scale(.62);transform-origin:0 0;pointer-events:none}.t h3{font-size:24px;margin-top:8px}.t p{margin:2px 0;color:var(--mu);font-size:14px}.ask{background:var(--ink);color:#fff;padding:14px;margin:18px 0 0;font-weight:800}'
-open('index.html','w').write(HEAD%'Shinjuku lunch · design board'+bc+'</style></head><body><div class="col" style="max-width:1100px"><div class="top"><img src="logo.png" alt="EAT MAP"><span>DESIGN BOARD</span></div><h1>Pick a <em>design</em></h1><p class="sub">Same six places, five layouts. Tap one to open it full size, then reply with the number.</p><div class="ask">Reply with 1, 2, 3, 4 or 5.</div><div class="g">'+cs+'</div></div></body></html>')
+URL='https://yukitchy.github.io/shinjuku-lunch-1201/'
+D='Six lunch places in Shinjuku for Tue 1 Dec, 13:00. Tempura, burger, sukiyaki, hitsumabushi, udon, tonkatsu. Around ¥1,400-2,200 each.'
+OG='<meta name="robots" content="noindex"><meta name="description" content="%s"><meta property="og:type" content="website"><meta property="og:site_name" content="EAT MAP"><meta property="og:title" content="Shinjuku lunch for Cem"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%sog.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="%s">'%(D,D,URL,URL,URL)
+h=pg('Shinjuku lunch for Cem',c3,b3).replace('<meta name="robots" content="noindex">',OG)
+open('index.html','w').write(h)
 print('built')
