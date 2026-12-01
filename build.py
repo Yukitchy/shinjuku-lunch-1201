@@ -21,7 +21,7 @@ a{color:inherit}.col *{min-width:0;overflow-wrap:anywhere}.jp{margin:0;color:var
 .price{font:900 22px/1 Archivo;font-stretch:62%%}.mp{display:inline-block;margin-top:8px;font:800 12px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:#fff;padding:8px 10px;text-decoration:none}
 small{color:var(--mu);display:block}.foot{border-top:4px solid var(--ink);margin-top:32px;padding:14px 0 40px;font-size:13px;color:var(--mu)}img{display:block;width:100%%;object-fit:cover}
 '''
-def top(): return '<div class="top"><img src="logo.png" alt="EAT MAP"><span>TUE 1 DEC · 13:00</span></div><h1>Shinjuku<br><em>lunch</em> for Cem</h1><p class="sub">Six places, six kinds of food, around ¥1,400–2,200 each.</p>'
+def top(): return '<div class="top"><img src="logo.png" alt="EAT MAP"><span>TUE 1 DEC · 12:00</span></div><h1>Shinjuku<br><em>lunch</em> for Cem</h1><p class="sub">Six places, six kinds of food, around ¥1,400–2,200 each.</p>'
 FOOT='<div class="foot">Prices are the figures found on each shop\'s official page, Tabelog or Hot Pepper (source noted per shop). Hours are for a Tuesday. Not confirmed with the shops: check before going.</div>'
 def pg(title,css,body): return HEAD%E(title)+css+'</style></head><body><div class="col">'+top()+body+FOOT+'</div></body></html>'
 def meta(s): return '<p class="price">%s</p><small>%s</small><small>%s</small>'%(E(s['pt']),E(s['ps']),E(s['h']))
@@ -43,7 +43,7 @@ c5='.sw{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margi
 b5='<p class="dots">SWIPE → 6 PLACES</p><div class="sw">'+''.join('<div class="sc"><img src="%s" alt=""><div class="in"><span class="no">%d / 6 · <span class="genre">%s</span></span><h3>%s</h3><p class="jp">%s</p><p>%s</p>%s<a class="mp" href="%s">Google Maps</a></div></div>'%(s['img'],i+1,E(s['g']),E(s['n']),E(s['jp']),E(s['d']),meta(s),E(s['m'])) for i,s in enumerate(S))+'</div>'
 P=[('d1','1 Poster list','One long list with big numbers, closest to the EAT MAP city pages.',c1,b1),('d2','2 Menu rows','Compact rows with small photos. Fits the most on one screen.',c2,b2),('d3','3 Photo tiles','2 x 3 photo grid. Tap a tile to open its details.',c3,b3),('d4','4 Price ladder','Sorted by price with a bar for each, so the budget reads at a glance.',c4,b4),('d5','5 Swipe cards','Swipe sideways, one big card per place. Best on a phone.',c5,b5)]
 URL='https://yukitchy.github.io/shinjuku-lunch-1201/'
-D='Six lunch places in Shinjuku for Tue 1 Dec, 13:00. Tempura, burger, sukiyaki, hitsumabushi, udon, tonkatsu. Around ¥1,400-2,200 each.'
+D='Six lunch places in Shinjuku for Tue 1 Dec, 12:00. Tempura, burger, sukiyaki, hitsumabushi, udon, tonkatsu. Around ¥1,400-2,200 each.'
 OG='<meta name="robots" content="noindex"><meta name="description" content="%s"><meta property="og:type" content="website"><meta property="og:site_name" content="EAT MAP"><meta property="og:title" content="Shinjuku lunch for Cem"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%sog.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="%s">'%(D,D,URL,URL,URL)
 h=pg('Shinjuku lunch for Cem',c3,b3).replace('<meta name="robots" content="noindex">',OG)
 open('index.html','w').write(h)
